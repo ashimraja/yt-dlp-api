@@ -1,0 +1,16 @@
+# render.yaml
+# Drop this file in your repo root — Render auto-detects it.
+# https://render.com/docs/render-yaml-reference
+
+services:
+  - type: web
+    name: yt-dlp-api
+    runtime: node
+    buildCommand: bash build.sh
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+    # Free tier — spins down after 15 min of inactivity
+    # Upgrade to Starter ($7/mo) to keep it always-on
+    plan: free
